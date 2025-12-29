@@ -1,0 +1,34 @@
+HOW TO EDIT THE .env FILE IN CURSOR
+====================================
+
+The .env file exists but is hidden (files starting with . are hidden by default).
+
+EASIEST WAY:
+-----------
+1. Press Cmd+P (or Ctrl+P on Windows/Linux)
+2. Type: .env
+3. Press Enter
+4. The file will open - replace "your_api_key_here" with your actual OpenAI API key
+5. Save (Cmd+S)
+
+ALTERNATIVE - TERMINAL:
+-----------------------
+1. Open terminal in Cursor
+2. Run: cd /Users/rachelzhang/krogers-to-table
+3. Run: nano .env
+4. Edit the line: OPENAI_API_KEY=your_api_key_here
+5. Replace "your_api_key_here" with your actual key
+6. Press Ctrl+X, then Y, then Enter to save
+
+WHAT YOUR .env FILE SHOULD LOOK LIKE AFTER EDITING:
+---------------------------------------------------
+OPENAI_API_KEY=sk-your-actual-key-here
+PORT=3000
+
+GET YOUR API KEY:
+-----------------
+1. Go to https://platform.openai.com/api-keys
+2. Sign in or create account
+3. Click "Create new secret key"
+4. Copy the key and paste it in the .env file
+

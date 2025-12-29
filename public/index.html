@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krogers to Table</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Krogers to Table</h1>
+      <p class="subtitle">Enter your weekly meal plan and get an organized grocery list</p>
+    </header>
+
+    <main>
+      <div class="floating-dishes">
+        <p class="dishes-label">Quick Add Dishes (Drag to table):</p>
+        <div class="dish-items">
+          <div class="dish-item" draggable="true" data-dish="roast + mashed potatoes">
+            🍖 Roast + Mashed Potatoes
+          </div>
+          <div class="dish-item" draggable="true" data-dish="pork chop with succotash">
+            🥩 Pork Chop with Succotash
+          </div>
+          <div class="dish-item" draggable="true" data-dish="chipotle lunch bowl">
+            🌮 Chipotle Lunch Bowl
+          </div>
+          <div class="dish-item" draggable="true" data-dish="baozi">
+            🥟 Baozi
+          </div>
+          <div class="dish-item" draggable="true" data-dish="chicken nuggets">
+            🍗 Chicken Nuggets
+          </div>
+          <div class="dish-item" draggable="true" data-dish="steak">
+            🥩 Steak
+          </div>
+        </div>
+      </div>
+
+      <div class="input-section">
+        <div class="table-wrapper">
+          <table class="meal-plan-table">
+            <thead>
+              <tr>
+                <th class="row-header"></th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-header">Lunch</td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="monday" data-meal="lunch" placeholder="Enter lunch..."></textarea>
+                    <button class="skip-btn" data-day="monday" data-meal="lunch" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="tuesday" data-meal="lunch" placeholder="Enter lunch..."></textarea>
+                    <button class="skip-btn" data-day="tuesday" data-meal="lunch" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="wednesday" data-meal="lunch" placeholder="Enter lunch..."></textarea>
+                    <button class="skip-btn" data-day="wednesday" data-meal="lunch" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="thursday" data-meal="lunch" placeholder="Enter lunch..."></textarea>
+                    <button class="skip-btn" data-day="thursday" data-meal="lunch" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="friday" data-meal="lunch" placeholder="Enter lunch..."></textarea>
+                    <button class="skip-btn" data-day="friday" data-meal="lunch" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="row-header">Dinner</td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="monday" data-meal="dinner" placeholder="Enter dinner..."></textarea>
+                    <button class="skip-btn" data-day="monday" data-meal="dinner" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="tuesday" data-meal="dinner" placeholder="Enter dinner..."></textarea>
+                    <button class="skip-btn" data-day="tuesday" data-meal="dinner" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="wednesday" data-meal="dinner" placeholder="Enter dinner..."></textarea>
+                    <button class="skip-btn" data-day="wednesday" data-meal="dinner" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="thursday" data-meal="dinner" placeholder="Enter dinner..."></textarea>
+                    <button class="skip-btn" data-day="thursday" data-meal="dinner" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+                <td>
+                  <div class="meal-cell">
+                    <textarea class="meal-input" data-day="friday" data-meal="dinner" placeholder="Enter dinner..."></textarea>
+                    <button class="skip-btn" data-day="friday" data-meal="dinner" title="Skip this meal">Skip</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="button-group">
+          <button id="sampleButton" class="btn btn-secondary">Sample Meal Plan</button>
+          <button id="generateButton" class="btn btn-primary">Generate Grocery List</button>
+        </div>
+      </div>
+
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Generating your grocery list...</p>
+      </div>
+
+      <div id="errorState" class="error-state hidden">
+        <p class="error-message"></p>
+      </div>
+
+      <div id="resultsSection" class="results-section hidden">
+        <div class="results-header">
+          <h2>Your Grocery List</h2>
+          <button id="copyButton" class="btn btn-secondary">Copy to Clipboard</button>
+        </div>
+        
+        <div id="groceryList"></div>
+        
+        <div id="notesSection" class="notes-section hidden">
+          <h3>Notes</h3>
+          <ul id="notesList"></ul>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
